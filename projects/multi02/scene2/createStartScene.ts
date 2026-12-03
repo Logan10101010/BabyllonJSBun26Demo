@@ -20,7 +20,7 @@ import {
   MeshAssetTask,
   TransformNode,
 } from "@babylonjs/core";
-import type { SceneData } from "./interfaces";
+import type { SceneData } from "../interfaces";
 
 function createLight(scene: Scene) {
   const light = new HemisphericLight("light", new Vector3(0, 1, 0), scene);
