@@ -1,6 +1,7 @@
 //import "@babylonjs/core/Debug/debugLayer";
 //import "@babylonjs/inspector";
-import { getHavok } from "./havok";
+import "@babylonjs/loaders/glTF/2.0";
+import { getHavok } from "./../havok";
 import {
   Scene,
   ArcRotateCamera,
@@ -20,7 +21,7 @@ import {
   MeshAssetTask,
   TransformNode,
 } from "@babylonjs/core";
-import type { SceneData } from "../interfaces";
+import type { SceneData } from "./interfaces";
 
 function createLight(scene: Scene) {
   const light = new HemisphericLight("light", new Vector3(0, 1, 0), scene);
@@ -69,7 +70,7 @@ function createBox1(scene: Scene) {
   box.position.z = 1;
 
   var texture = new StandardMaterial("reflective", scene);
-  texture.ambientTexture = new Texture("./assets/textures/wood.jpg", scene);
+  texture.ambientTexture = new Texture("./assets/scene2/textures/wood.jpg", scene);
   texture.diffuseColor = new Color3(1, 1, 1);
   box.material = texture;
   let box1Aggregate = new PhysicsAggregate(
@@ -89,7 +90,7 @@ function createBox2(scene: Scene) {
   box.position.z = 1;
 
   var texture = new StandardMaterial("reflective", scene);
-  texture.ambientTexture = new Texture("./assets/textures/wood.jpg", scene);
+  texture.ambientTexture = new Texture("./assets/scene2/textures/wood.jpg", scene);
   texture.diffuseColor = new Color3(1, 1, 1);
   box.material = texture;
   let box2Aggregate = new PhysicsAggregate(
@@ -136,7 +137,7 @@ function addAssets(scene: Scene, sceneData: SceneData) {
   const tree1 = assetsManager.addMeshTask(
     "tree1 task",
     "",
-    "./assets/nature/glTF/",
+    "./assets/scene2/nature/glTF/",
     "CommonTree_1.gltf",
   );
   tree1.onSuccess = function (task) {
@@ -157,7 +158,7 @@ function addAssets(scene: Scene, sceneData: SceneData) {
   const tree2 = assetsManager.addMeshTask(
     "tree2 task",
     "",
-    "./assets/nature/glTF/",
+    "./assets/scene2/nature/glTF/",
     "CommonTree_2.gltf",
   );
   tree2.onSuccess = function (task) {
@@ -177,7 +178,7 @@ function addAssets(scene: Scene, sceneData: SceneData) {
   const tree3 = assetsManager.addMeshTask(
     "tree3 task",
     "",
-    "./assets/nature/glTF/",
+    "./assets/scene2/nature/glTF/",
     "CommonTree_3.gltf",
   );
   tree3.onSuccess = function (task) {
@@ -197,7 +198,7 @@ function addAssets(scene: Scene, sceneData: SceneData) {
  const farmer: MeshAssetTask = assetsManager.addMeshTask(
     "farmer task",
     "",
-    "./assets/men/",
+    "./assets/scene2/men/",
     "Farmer.gltf",
   );
   farmer.onSuccess = function (task) {
